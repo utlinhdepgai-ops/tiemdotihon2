@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 using TiemDoTiHon.Data;
 using TiemDoTiHon.Helpers;
 using TiemDoTiHon.Models;
-
+//nsihdiwswdjkscn
 namespace TiemDoTiHon.Controllers;
 
 /// <summary>Đăng ký, đăng nhập, đăng xuất và trang từ chối truy cập.</summary>
