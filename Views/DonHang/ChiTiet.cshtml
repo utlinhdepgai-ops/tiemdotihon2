@@ -1,0 +1,26 @@
+@model DonHang
+@{
+    ViewData["Title"] = $"Đơn hàng #{Model.MaDonHang}";
+}
+
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-action="Index">Đơn hàng của tôi</a></li>
+        <li class="breadcrumb-item active" aria-current="page">#@Model.MaDonHang</li>
+    </ol>
+</nav>
+
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <partial name="_TienTrinhDon" model="Model" />
+        <partial name="_ChiTietDon" model="Model" />
+
+        @if (Model.TrangThai == TrangThaiDonHang.ChoXacNhan)
+        {
+            <form asp-action="Huy" asp-route-id="@Model.MaDonHang" method="post" class="mt-3 text-end"
+                  onsubmit="return confirm('Bạn chắc chắn muốn hủy đơn #@Model.MaDonHang?');">
+                <button type="submit" class="btn btn-outline-danger">Hủy đơn hàng</button>
+            </form>
+        }
+    </div>
+</div>

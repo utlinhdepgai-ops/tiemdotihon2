@@ -1,0 +1,80 @@
+@model SanPham
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+<div class="row g-3">
+    <div class="col-md-8">
+        <label asp-for="TenSanPham" class="form-label"></label>
+        <input asp-for="TenSanPham" class="form-control" placeholder="Ví dụ: Áo thun cổ tròn Basic Trắng" />
+        <span asp-validation-for="TenSanPham" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-4">
+        <label asp-for="MaDanhMuc" class="form-label"></label>
+        <select asp-for="MaDanhMuc" asp-items="ViewBag.DanhMucs" class="form-select">
+            <option value="0">-- Chọn danh mục --</option>
+        </select>
+        <span asp-validation-for="MaDanhMuc" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-4 col-6">
+        <label asp-for="GiaBan" class="form-label"></label>
+        <input asp-for="GiaBan" type="number" min="1000" step="1000" class="form-control" />
+        <span asp-validation-for="GiaBan" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-4 col-6">
+        <label asp-for="GiaGoc" class="form-label">Giá gốc (đ)</label>
+        <input asp-for="GiaGoc" type="number" min="1000" step="1000" class="form-control" placeholder="Để trống nếu không giảm" />
+        <span asp-validation-for="GiaGoc" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-4">
+        <label asp-for="SoLuongTon" class="form-label"></label>
+        <input asp-for="SoLuongTon" type="number" min="0" class="form-control" />
+        <span asp-validation-for="SoLuongTon" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-4">
+        <label asp-for="MauSac" class="form-label"></label>
+        <input asp-for="MauSac" class="form-control" placeholder="Xanh navy" />
+        <span asp-validation-for="MauSac" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-4">
+        <label asp-for="KichCo" class="form-label">Kích cỡ</label>
+        <input asp-for="KichCo" class="form-control" placeholder="S,M,L,XL hoặc 29,30,31" />
+        <span asp-validation-for="KichCo" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-4">
+        <label asp-for="ChatLieu" class="form-label"></label>
+        <input asp-for="ChatLieu" class="form-control" placeholder="Cotton 100%" />
+        <span asp-validation-for="ChatLieu" class="text-danger small"></span>
+    </div>
+
+    <div class="col-12">
+        <label asp-for="MoTa" class="form-label"></label>
+        <textarea asp-for="MoTa" rows="4" class="form-control"></textarea>
+        <span asp-validation-for="MoTa" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-8">
+        <label asp-for="HinhAnh" class="form-label"></label>
+        <input asp-for="HinhAnh" class="form-control" placeholder="/images/products/ten-anh.svg" />
+        <span asp-validation-for="HinhAnh" class="text-danger small"></span>
+
+        <label for="anhTaiLen" class="form-label mt-3">…hoặc tải ảnh mới từ máy</label>
+        <input type="file" id="anhTaiLen" name="anhTaiLen" accept=".jpg,.jpeg,.png,.gif,.webp" class="form-control" />
+        <div class="form-text">Ảnh tải lên (tối đa 2 MB) sẽ thay cho đường dẫn ở trên.</div>
+        <span class="text-danger small">@Html.ValidationMessage("anhTaiLen")</span>
+
+        <div class="form-check mt-3">
+            <input asp-for="NoiBat" class="form-check-input" />
+            <label asp-for="NoiBat" class="form-check-label">Đánh dấu nổi bật (hiện ở mục “Gợi ý cho bạn” trên trang chủ)</label>
+        </div>
+    </div>
+    <div class="col-md-4 d-flex align-items-start justify-content-md-end">
+        <img id="xemTruocAnh" src="@Format.Anh(Model.HinhAnh)" alt="Ảnh xem trước" class="anh-xem-truoc" />
+    </div>
+</div>

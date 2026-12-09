@@ -1,0 +1,141 @@
+@model SanPham
+@{
+    ViewData["Title"] = Model.TenSanPham;
+    var lienQuan = ViewBag.LienQuan as List<SanPham> ?? new();
+    var sizes = Model.DanhSachKichCo;
+    var canChonSize = sizes.Count > 1;
+}
+
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-action="Index">Trang chủ</a></li>
+        <li class="breadcrumb-item"><a asp-action="CuaHang" asp-route-danhMuc="@Model.MaDanhMuc">@Model.DanhMuc?.TenDanhMuc</a></li>
+        <li class="breadcrumb-item active" aria-current="page">@Model.TenSanPham</li>
+    </ol>
+</nav>
+
+<article class="chi-tiet mb-5">
+    <div class="row g-0">
+        <div class="col-md-6">
+            <div class="anh-lon">
+                <img src="@Format.Anh(Model.HinhAnh)" alt="@Model.TenSanPham" />
+                @if (Model.DangGiamGia)
+                {
+                    <span class="nhan-giam lon">-@Model.PhanTramGiam%</span>
+                }
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="thong-tin">
+                <span class="nhan-danh-muc">@Model.DanhMuc?.TenDanhMuc</span>
+                <h1 class="mb-1">@Model.TenSanPham</h1>
+                <div class="text-secondary mb-3">Mã SP: TDH@(Model.MaSanPham.ToString("D4")) · Đã bán @Model.DaBan</div>
+
+                <div class="dong-gia mb-3">
+                    <span class="gia">@Format.Tien(Model.GiaBan)</span>
+                    @if (Model.DangGiamGia)
+                    {
+                        <span class="gia-goc">@Format.Tien(Model.GiaGoc!.Value)</span>
+                        <span class="tiet-kiem">Tiết kiệm @Format.Tien(Model.GiaGoc!.Value - Model.GiaBan)</span>
+                    }
+                </div>
+
+                <dl class="bang-thuoc-tinh">
+                    @if (!string.IsNullOrEmpty(Model.MauSac)) { <dt>Màu sắc</dt><dd>@Model.MauSac</dd> }
+                    @if (!string.IsNullOrEmpty(Model.ChatLieu)) { <dt>Chất liệu</dt><dd>@Model.ChatLieu</dd> }
+                    <dt>Tình trạng</dt>
+                    <dd class="ton-kho @(Model.HetHang ? "het" : "con")">
+                        @(Model.HetHang ? "Tạm hết hàng" : $"Còn {Model.SoLuongTon} sản phẩm")
+                    </dd>
+                </dl>
+
+                @if (Model.HetHang)
+                {
+                    <div class="alert alert-light border mt-3 mb-0">Sản phẩm đang tạm hết. Tiệm sẽ về hàng sớm, bạn quay lại sau nhé!</div>
+                }
+                else
+                {
+                    <form asp-controller="GioHang" asp-action="Them" method="post" class="mt-3" id="formMua">
+                        <input type="hidden" name="maSanPham" value="@Model.MaSanPham" />
+
+                        @if (sizes.Count > 0)
+                        {
+                            <fieldset class="mb-3">
+                                <legend class="nhan-truong">Chọn kích cỡ @if (canChonSize) { <a href="#bangSize" data-bs-toggle="collapse" class="small ms-2">Bảng size</a> }</legend>
+                                <div class="chon-size">
+                                    @for (var i = 0; i < sizes.Count; i++)
+                                    {
+                                        <input type="radio" class="btn-check" name="kichCo" id="size-@i" value="@sizes[i]" required @(sizes.Count == 1 ? "checked" : "") />
+                                        <label for="size-@i">@sizes[i]</label>
+                                    }
+                                </div>
+                                <div id="bangSize" class="collapse mt-2">
+                                    <table class="table table-sm bang-size mb-0">
+                                        <thead><tr><th>Size</th><th>Chiều cao</th><th>Cân nặng</th></tr></thead>
+                                        <tbody>
+                                            <tr><td>XS</td><td>1m45 – 1m52</td><td>38 – 43kg</td></tr>
+                                            <tr><td>S</td><td>1m50 – 1m58</td><td>43 – 48kg</td></tr>
+                                            <tr><td>M</td><td>1m55 – 1m63</td><td>48 – 53kg</td></tr>
+                                            <tr><td>L</td><td>1m60 – 1m68</td><td>53 – 58kg</td></tr>
+                                            <tr><td>XL</td><td>1m63 – 1m70</td><td>58 – 64kg</td></tr>
+                                        </tbody>
+                                    </table>
+                                    <div class="form-text">Chân váy và quần cạp chun: vòng eo XS 60cm, S 64cm, M 68cm, L 72cm, XL 76cm.</div>
+                                </div>
+                            </fieldset>
+                        }
+
+                        <div class="d-flex flex-wrap gap-2 align-items-stretch">
+                            <div class="o-so-luong">
+                                <button type="button" data-buoc="-1" aria-label="Giảm">−</button>
+                                <input type="number" name="soLuong" value="1" min="1" max="@Math.Min(Model.SoLuongTon, 20)" aria-label="Số lượng" />
+                                <button type="button" data-buoc="1" aria-label="Tăng">+</button>
+                            </div>
+                            <button type="submit" class="btn btn-vien flex-grow-1">Thêm vào giỏ</button>
+                            <button type="submit" name="muaNgay" value="true" class="btn btn-lang flex-grow-1">Mua ngay</button>
+                        </div>
+                    </form>
+                }
+
+                <ul class="loi-ich mt-4">
+                    <li>🚚 Freeship cho đơn từ @Format.Tien(PhiShip.MienPhiTu)</li>
+                    <li>↺ Đổi size, đổi màu trong 30 ngày</li>
+                    <li>💵 Được kiểm tra hàng trước khi thanh toán</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="mo-ta-chi-tiet">
+        <h2 class="h5">Mô tả sản phẩm</h2>
+        <p class="mb-0" style="white-space: pre-line">@(string.IsNullOrWhiteSpace(Model.MoTa) ? "Chưa có mô tả." : Model.MoTa)</p>
+    </div>
+</article>
+
+@if (lienQuan.Count > 0)
+{
+    <section class="mb-4">
+        <div class="tieu-de-khu"><div><h2>Có thể bạn cũng thích</h2><p>Cùng danh mục @Model.DanhMuc?.TenDanhMuc</p></div></div>
+        <div class="luoi-san-pham">
+            @foreach (var sp in lienQuan)
+            {
+                <partial name="_TheSanPham" model="sp" />
+            }
+        </div>
+    </section>
+}
+
+@section Scripts {
+    <script>
+        document.querySelectorAll('.o-so-luong').forEach(function (o) {
+            const input = o.querySelector('input');
+            o.querySelectorAll('button').forEach(function (b) {
+                b.addEventListener('click', function () {
+                    const max = parseInt(input.max || '99', 10);
+                    const v = (parseInt(input.value || '1', 10) || 1) + parseInt(b.dataset.buoc, 10);
+                    input.value = Math.min(Math.max(1, v), max);
+                    input.dispatchEvent(new Event('change', { bubbles: true }));
+                });
+            });
+        });
+    </script>
+}

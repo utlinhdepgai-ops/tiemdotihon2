@@ -1,0 +1,116 @@
+@model CuaHangViewModel
+@{
+    ViewData["Title"] = Model.TieuDe;
+    var mucGia = new[] { ("duoi-200", "Dưới 200.000đ"), ("200-400", "200.000đ – 400.000đ"), ("tren-400", "Trên 400.000đ") };
+    var cachSapXep = new[] { ("moi", "Mới nhất"), ("ban-chay", "Bán chạy"), ("gia-tang", "Giá thấp → cao"), ("gia-giam", "Giá cao → thấp") };
+    var dangLoc = Model.DanhMuc.HasValue || Model.Gia != null || Model.Size != null || Model.GiamGia || Model.Q != null;
+}
+
+<nav aria-label="breadcrumb" class="mb-2">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-action="Index">Trang chủ</a></li>
+        <li class="breadcrumb-item active" aria-current="page">@Model.TieuDe</li>
+    </ol>
+</nav>
+
+<div class="row g-4">
+    @* ---------- Cột bộ lọc ---------- *@
+    <aside class="col-lg-3">
+        <div class="bo-loc">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <h2 class="h5 mb-0">Bộ lọc</h2>
+                @if (dangLoc)
+                {
+                    <a asp-action="CuaHang" class="small fw-bold">Xóa lọc</a>
+                }
+            </div>
+
+            <h3>Danh mục</h3>
+            <ul class="list-unstyled">
+                <li><a asp-action="CuaHang" asp-all-route-data="Model.Route(danhMuc: null)" class="@(Model.DanhMuc == null ? "chon" : "")">Tất cả</a></li>
+                @foreach (var dm in Model.DanhMucs)
+                {
+                    <li><a asp-action="CuaHang" asp-all-route-data="Model.Route(danhMuc: dm.MaDanhMuc)" class="@(Model.DanhMuc == dm.MaDanhMuc ? "chon" : "")">@dm.TenDanhMuc</a></li>
+                }
+            </ul>
+
+            <h3>Khoảng giá</h3>
+            <ul class="list-unstyled">
+                @foreach (var (ma, ten) in mucGia)
+                {
+                    var chon = Model.Gia == ma;
+                    <li><a asp-action="CuaHang" asp-all-route-data="Model.Route(gia: chon ? null : ma)" class="@(chon ? "chon" : "")">@ten</a></li>
+                }
+            </ul>
+
+            <h3>Kích cỡ</h3>
+            <div class="o-size">
+                @foreach (var s in Model.KichCos)
+                {
+                    var chon = Model.Size == s;
+                    <a asp-action="CuaHang" asp-all-route-data="Model.Route(size: chon ? null : s)" class="@(chon ? "chon" : "")">@s</a>
+                }
+            </div>
+
+            <h3>Ưu đãi</h3>
+            <a asp-action="CuaHang" asp-all-route-data="Model.Route(giamGia: !Model.GiamGia)" class="cong-tac @(Model.GiamGia ? "chon" : "")">
+                <span></span> Chỉ xem hàng giảm giá
+            </a>
+        </div>
+    </aside>
+
+    @* ---------- Danh sách sản phẩm ---------- *@
+    <section class="col-lg-9">
+        <div class="thanh-sap-xep">
+            <div>
+                <h1 class="h3 mb-0">@Model.TieuDe</h1>
+                <span class="text-secondary">@Model.TongSo sản phẩm</span>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+                <span class="text-secondary small fw-bold">Sắp xếp:</span>
+                @foreach (var (ma, ten) in cachSapXep)
+                {
+                    <a asp-action="CuaHang" asp-all-route-data="Model.Route(sapXep: ma)" class="chip @(Model.SapXep == ma ? "active" : "")">@ten</a>
+                }
+            </div>
+        </div>
+
+        @if (Model.SanPhams.Count == 0)
+        {
+            <div class="trong-rong">
+                <img src="~/images/logo-nam.svg" alt="" width="64" height="64" class="mb-3" />
+                <p class="fs-5 mb-3">Chưa tìm thấy món đồ nào phù hợp.</p>
+                <a asp-action="CuaHang" class="btn btn-vien">Xem tất cả sản phẩm</a>
+            </div>
+        }
+        else
+        {
+            <div class="luoi-san-pham luoi-3">
+                @foreach (var sp in Model.SanPhams)
+                {
+                    <partial name="_TheSanPham" model="sp" />
+                }
+            </div>
+
+            @if (Model.TongTrang > 1)
+            {
+                <nav class="mt-4" aria-label="Phân trang">
+                    <ul class="pagination justify-content-center phan-trang">
+                        <li class="page-item @(Model.Trang == 1 ? "disabled" : "")">
+                            <a class="page-link" asp-action="CuaHang" asp-all-route-data="Model.Route(trang: Model.Trang - 1)">‹</a>
+                        </li>
+                        @for (var i = 1; i <= Model.TongTrang; i++)
+                        {
+                            <li class="page-item @(i == Model.Trang ? "active" : "")">
+                                <a class="page-link" asp-action="CuaHang" asp-all-route-data="Model.Route(trang: i)">@i</a>
+                            </li>
+                        }
+                        <li class="page-item @(Model.Trang == Model.TongTrang ? "disabled" : "")">
+                            <a class="page-link" asp-action="CuaHang" asp-all-route-data="Model.Route(trang: Model.Trang + 1)">›</a>
+                        </li>
+                    </ul>
+                </nav>
+            }
+        }
+    </section>
+</div>

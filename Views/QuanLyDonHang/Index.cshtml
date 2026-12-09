@@ -1,0 +1,66 @@
+@model List<DonHang>
+@{
+    ViewData["Title"] = "Quản lý đơn hàng";
+    var dangChon = ViewBag.TrangThai as string;
+    var dem = ViewBag.DemTheoTrangThai as Dictionary<string, int> ?? new();
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+    <div>
+        <h1 class="mb-0">Quản lý đơn hàng</h1>
+        <p class="text-secondary mb-0">@Model.Count đơn hàng</p>
+    </div>
+    <form method="get" class="o-tim-kiem" style="min-width:280px">
+        @if (dangChon != null) { <input type="hidden" name="trangThai" value="@dangChon" /> }
+        <input type="search" name="q" value="@ViewBag.Q" placeholder="Mã đơn, tên hoặc SĐT…" aria-label="Tìm đơn hàng" />
+        <button type="submit" aria-label="Tìm">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+    </form>
+</div>
+
+<div class="d-flex flex-wrap gap-2 mb-3">
+    <a asp-action="Index" asp-route-q="@ViewBag.Q" class="chip @(dangChon == null ? "active" : "")">Tất cả (@dem.Values.Sum())</a>
+    @foreach (var tt in TrangThaiDonHang.TatCa)
+    {
+        <a asp-action="Index" asp-route-trangThai="@tt" asp-route-q="@ViewBag.Q" class="chip @(dangChon == tt ? "active" : "")">
+            @TrangThaiDonHang.Ten(tt) (@dem.GetValueOrDefault(tt))
+        </a>
+    }
+</div>
+
+<div class="bang-quan-tri">
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th class="ps-4">Mã đơn</th>
+                    <th>Ngày đặt</th>
+                    <th>Khách hàng</th>
+                    <th class="text-end">SL</th>
+                    <th class="text-end">Tổng tiền</th>
+                    <th>Trạng thái</th>
+                    <th class="pe-4"></th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Count == 0)
+                {
+                    <tr><td colspan="7" class="text-center py-5 text-secondary">Không có đơn hàng nào.</td></tr>
+                }
+                @foreach (var d in Model)
+                {
+                    <tr>
+                        <td class="ps-4 fw-bold">#@d.MaDonHang</td>
+                        <td class="text-nowrap">@d.NgayDat.ToString("HH:mm dd/MM/yyyy")</td>
+                        <td>@d.HoTenNhan<div class="small text-secondary">@d.SoDienThoai</div></td>
+                        <td class="text-end">@d.ChiTiets.Sum(c => c.SoLuong)</td>
+                        <td class="text-end fw-bold">@Format.Tien(d.TongTien)</td>
+                        <td><span class="trang-thai @TrangThaiDonHang.Lop(d.TrangThai)">@TrangThaiDonHang.Ten(d.TrangThai)</span></td>
+                        <td class="pe-4 text-end"><a asp-action="ChiTiet" asp-route-id="@d.MaDonHang" class="btn btn-vien btn-sm">Xem</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

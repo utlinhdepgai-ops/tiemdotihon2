@@ -1,0 +1,17 @@
+@{
+    ViewData["Title"] = "Từ chối truy cập";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-9 col-lg-6">
+        <div class="khung-bieu-mau tu-choi">
+            <img src="~/images/khoa-nam.svg" alt="" class="bieu-tuong mb-3" />
+            <h1 class="h2">Khu vực này chỉ dành cho quản trị viên</h1>
+            <p class="fs-5 text-secondary">
+                Tài khoản của bạn không có quyền vào trang quản lý sản phẩm.
+                Nếu bạn là quản trị viên, hãy đăng xuất và đăng nhập lại bằng tài khoản quản trị.
+            </p>
+            <a asp-controller="Home" asp-action="Index" class="btn btn-lang mt-2">Về trang chủ</a>
+        </div>
+    </div>
+</div>

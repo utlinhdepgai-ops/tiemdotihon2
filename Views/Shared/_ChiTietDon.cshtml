@@ -1,0 +1,54 @@
+@model DonHang
+@* Chi tiết một đơn hàng – dùng chung cho khách và quản trị *@
+<div class="the-don">
+    <div class="dau-don">
+        <div>
+            <strong>Đơn #@Model.MaDonHang</strong>
+            <span class="text-secondary ms-2">@Model.NgayDat.ToString("HH:mm dd/MM/yyyy")</span>
+        </div>
+        <span class="trang-thai @TrangThaiDonHang.Lop(Model.TrangThai)">@TrangThaiDonHang.Ten(Model.TrangThai)</span>
+    </div>
+
+    <div class="row g-3 mb-3">
+        <div class="col-md-6">
+            <div class="nhan-truong">Người nhận</div>
+            <div>@Model.HoTenNhan · @Model.SoDienThoai</div>
+            <div class="text-secondary">@Model.DiaChiGiao</div>
+        </div>
+        <div class="col-md-6">
+            <div class="nhan-truong">Thanh toán</div>
+            <div>Thanh toán khi nhận hàng (COD)</div>
+            @if (!string.IsNullOrEmpty(Model.GhiChu))
+            {
+                <div class="text-secondary">Ghi chú: @Model.GhiChu</div>
+            }
+        </div>
+    </div>
+
+    <ul class="list-unstyled ds-tom-tat">
+        @foreach (var ct in Model.ChiTiets)
+        {
+            <li>
+                <span class="anh"><img src="@Format.Anh(ct.HinhAnh)" alt="" /><b>@ct.SoLuong</b></span>
+                <span class="flex-grow-1">
+                    @if (ct.MaSanPham.HasValue)
+                    {
+                        <a asp-controller="Home" asp-action="Details" asp-route-id="@ct.MaSanPham">@ct.TenSanPham</a>
+                    }
+                    else
+                    {
+                        @ct.TenSanPham
+                    }
+                    <small class="text-secondary d-block">@(ct.KichCo != null ? $"Size {ct.KichCo} · " : "")@Format.Tien(ct.DonGia) × @ct.SoLuong</small>
+                </span>
+                <strong>@Format.Tien(ct.ThanhTien)</strong>
+            </li>
+        }
+    </ul>
+
+    <dl class="tong-don">
+        <dt>Tạm tính</dt><dd>@Format.Tien(Model.TamTinh)</dd>
+        <dt>Phí giao hàng</dt><dd>@(Model.PhiVanChuyen == 0 ? "Miễn phí" : Format.Tien(Model.PhiVanChuyen))</dd>
+        <dt class="tong">Tổng cộng</dt><dd class="tong">@Format.Tien(Model.TongTien)</dd>
+    </dl>
+</div>

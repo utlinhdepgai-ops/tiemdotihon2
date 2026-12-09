@@ -1,0 +1,172 @@
+﻿@inject TiemDoTiHon.Services.GioHangService GioHang
+@{
+    var daDangNhap = User.Identity?.IsAuthenticated == true;
+    var laAdmin = User.IsInRole(VaiTroNguoiDung.Admin);
+    var soLuongGio = GioHang.DemSoLuong();
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    var laTrangQuanTri = controller.StartsWith("QuanLy") || controller == "QuanTri";
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Tiệm Đồ Tí Hon</title>
+    <link rel="icon" href="~/images/logo-nam.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap&subset=vietnamese" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="thanh-thong-bao">
+        <div class="container">
+            <span>🚚 Miễn phí giao hàng cho đơn từ @Format.Tien(PhiShip.MienPhiTu)</span>
+            <span class="d-none d-md-inline">↺ Đổi trả trong 30 ngày</span>
+            <span class="d-none d-lg-inline">💵 Thanh toán khi nhận hàng</span>
+        </div>
+    </div>
+
+    <header class="dau-trang">
+        <div class="container">
+            <div class="hang-tren">
+                <a class="logo" asp-controller="Home" asp-action="Index">
+                    <img src="~/images/logo-nam.svg" alt="" width="42" height="42" />
+                    <span>Tiệm Đồ Tí Hon<small>thời trang làng nấm xanh</small></span>
+                </a>
+
+                <form class="o-tim-kiem d-none d-md-flex" asp-controller="Home" asp-action="CuaHang" method="get" role="search">
+                    <input type="search" name="q" value="@Context.Request.Query["q"]" placeholder="Tìm đầm, áo corset, chân váy…" aria-label="Tìm sản phẩm" />
+                    <button type="submit" aria-label="Tìm">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                    </button>
+                </form>
+
+                <div class="cong-cu">
+                    @if (daDangNhap)
+                    {
+                        <div class="dropdown">
+                            <button class="nut-icon dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+                                <span class="d-none d-lg-inline ten-nguoi-dung">@User.Identity!.Name</span>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                @if (laAdmin)
+                                {
+                                    <li><a class="dropdown-item" asp-controller="QuanTri" asp-action="Index">Trang quản trị</a></li>
+                                    <li><hr class="dropdown-divider" /></li>
+                                }
+                                <li><a class="dropdown-item" asp-controller="DonHang" asp-action="Index">Đơn hàng của tôi</a></li>
+                                <li><hr class="dropdown-divider" /></li>
+                                <li>
+                                    <form asp-controller="Account" asp-action="Logout" method="post" class="m-0">
+                                        <button type="submit" class="dropdown-item">Đăng xuất</button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </div>
+                    }
+                    else
+                    {
+                        <a class="nut-icon" asp-controller="Account" asp-action="Login">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+                            <span class="d-none d-lg-inline">Đăng nhập</span>
+                        </a>
+                    }
+                    <a class="nut-icon nut-gio" asp-controller="GioHang" asp-action="Index" aria-label="Giỏ hàng (@soLuongGio sản phẩm)">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+                        <span class="d-none d-lg-inline">Giỏ hàng</span>
+                        @if (soLuongGio > 0)
+                        {
+                            <span class="dem-gio">@soLuongGio</span>
+                        }
+                    </a>
+                </div>
+            </div>
+
+            <form class="o-tim-kiem d-flex d-md-none mt-2" asp-controller="Home" asp-action="CuaHang" method="get" role="search">
+                <input type="search" name="q" value="@Context.Request.Query["q"]" placeholder="Tìm sản phẩm…" aria-label="Tìm sản phẩm" />
+                <button type="submit" aria-label="Tìm">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                </button>
+            </form>
+        </div>
+
+        @if (laTrangQuanTri)
+        {
+            <nav class="menu-danh-muc menu-quan-tri" aria-label="Quản trị">
+                <div class="container">
+                    <ul>
+                        <li><a asp-controller="QuanTri" asp-action="Index" class="@(controller == "QuanTri" ? "active" : "")">Tổng quan</a></li>
+                        <li><a asp-controller="QuanLyDonHang" asp-action="Index" class="@(controller == "QuanLyDonHang" ? "active" : "")">Đơn hàng</a></li>
+                        <li><a asp-controller="QuanLySanPham" asp-action="Index" class="@(controller == "QuanLySanPham" ? "active" : "")">Sản phẩm</a></li>
+                        <li><a asp-controller="Home" asp-action="Index">← Về cửa hàng</a></li>
+                    </ul>
+                </div>
+            </nav>
+        }
+        else
+        {
+            @await Component.InvokeAsync("MenuDanhMuc")
+        }
+    </header>
+
+    <main role="main" class="container py-4">
+        @if (TempData["ThongBao"] is string thongBao)
+        {
+            <div class="alert thong-bao alert-dismissible fade show d-flex align-items-center gap-2" role="status">
+                <span aria-hidden="true">🍄</span>
+                <span>@thongBao</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
+            </div>
+        }
+        @if (TempData["Loi"] is string loi)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                @loi
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
+            </div>
+        }
+        @RenderBody()
+    </main>
+
+    <footer class="chan-trang">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h5 class="d-flex align-items-center gap-2">
+                        <img src="~/images/logo-nam.svg" alt="" width="30" height="30" /> Tiệm Đồ Tí Hon
+                    </h5>
+                    <p class="mb-0">Thời trang cơ bản, chất lượng thật, giá vừa túi tiền. Mỗi món đồ đều được gửi đi từ ngôi làng nấm xanh giữa rừng.</p>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h5>Mua sắm</h5>
+                    <ul class="list-unstyled mb-0">
+                        <li><a asp-controller="Home" asp-action="CuaHang">Tất cả sản phẩm</a></li>
+                        <li><a asp-controller="Home" asp-action="CuaHang" asp-route-sapXep="ban-chay">Bán chạy</a></li>
+                        <li><a asp-controller="Home" asp-action="CuaHang" asp-route-giamGia="true">Giảm giá</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <h5>Hỗ trợ</h5>
+                    <ul class="list-unstyled mb-0">
+                        <li><a asp-controller="Home" asp-action="ChinhSach">Chính sách đổi trả &amp; giao hàng</a></li>
+                        <li><a asp-controller="DonHang" asp-action="Index">Theo dõi đơn hàng</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h5>Liên hệ</h5>
+                    <p class="mb-0">Nhà nấm số 3, Ngõ Lá Xanh<br />Mở cửa 8:00 – 21:00 mỗi ngày</p>
+                </div>
+            </div>
+            <div class="ban-quyen">&copy; @DateTime.Now.Year Tiệm Đồ Tí Hon. Làm bằng C# &amp; SQL Server.</div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

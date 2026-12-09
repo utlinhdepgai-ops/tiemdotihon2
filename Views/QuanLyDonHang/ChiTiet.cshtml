@@ -1,0 +1,56 @@
+@model DonHang
+@using TiemDoTiHon.Controllers
+@{
+    ViewData["Title"] = $"Đơn hàng #{Model.MaDonHang}";
+    var cacBuoc = QuanLyDonHangController.CacBuoc(Model.TrangThai);
+}
+
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-action="Index">Đơn hàng</a></li>
+        <li class="breadcrumb-item active" aria-current="page">#@Model.MaDonHang</li>
+    </ol>
+</nav>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <partial name="_TienTrinhDon" model="Model" />
+        <partial name="_ChiTietDon" model="Model" />
+    </div>
+    <div class="col-lg-4">
+        <div class="tom-tat">
+            <h2 class="h5">Xử lý đơn</h2>
+            <p class="mb-3">Trạng thái hiện tại: <span class="trang-thai @TrangThaiDonHang.Lop(Model.TrangThai)">@TrangThaiDonHang.Ten(Model.TrangThai)</span></p>
+            @if (cacBuoc.Length == 0)
+            {
+                <p class="text-secondary mb-0">Đơn đã kết thúc, không cần xử lý thêm.</p>
+            }
+            else
+            {
+                <div class="d-grid gap-2">
+                    @foreach (var tt in cacBuoc)
+                    {
+                        var laHuy = tt == TrangThaiDonHang.DaHuy;
+                        <form asp-action="CapNhatTrangThai" asp-route-id="@Model.MaDonHang" method="post"
+                              onsubmit="@(laHuy ? $"return confirm('Hủy đơn #{Model.MaDonHang}? Số lượng sẽ được trả lại kho.');" : "")">
+                            <input type="hidden" name="trangThai" value="@tt" />
+                            <button type="submit" class="btn w-100 @(laHuy ? "btn-outline-danger" : "btn-lang")">
+                                @(tt switch
+                                {
+                                    TrangThaiDonHang.DangGiao => "Xác nhận & giao hàng",
+                                    TrangThaiDonHang.DaGiao => "Đánh dấu đã giao",
+                                    TrangThaiDonHang.DaHuy => "Hủy đơn",
+                                    _ => TrangThaiDonHang.Ten(tt)
+                                })
+                            </button>
+                        </form>
+                    }
+                </div>
+            }
+
+            <hr />
+            <div class="nhan-truong">Tài khoản đặt hàng</div>
+            <div>@(Model.NguoiDung != null ? $"{Model.NguoiDung.HoTen} ({Model.NguoiDung.Email})" : "Khách vãng lai")</div>
+        </div>
+    </div>
+</div>

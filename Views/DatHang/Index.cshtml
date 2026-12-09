@@ -1,0 +1,87 @@
+@model DatHangViewModel
+@{
+    ViewData["Title"] = "Đặt hàng";
+    var daDangNhap = User.Identity?.IsAuthenticated == true;
+}
+
+<h1 class="mb-4">Thông tin đặt hàng</h1>
+
+<form asp-action="Index" method="post" novalidate>
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="khung-bieu-mau">
+                @if (!daDangNhap)
+                {
+                    <div class="alert alert-light border mb-4">
+                        Đã có tài khoản? <a asp-controller="Account" asp-action="Login" asp-route-returnUrl="/DatHang" class="fw-bold">Đăng nhập</a>
+                        để theo dõi đơn hàng dễ hơn. Bạn vẫn có thể đặt hàng mà không cần đăng nhập.
+                    </div>
+                }
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label asp-for="HoTenNhan" class="form-label"></label>
+                        <input asp-for="HoTenNhan" class="form-control" autocomplete="name" />
+                        <span asp-validation-for="HoTenNhan" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="SoDienThoai" class="form-label"></label>
+                        <input asp-for="SoDienThoai" class="form-control" inputmode="tel" autocomplete="tel" placeholder="0901234567" />
+                        <span asp-validation-for="SoDienThoai" class="text-danger small"></span>
+                    </div>
+                    <div class="col-12">
+                        <label asp-for="DiaChiGiao" class="form-label"></label>
+                        <textarea asp-for="DiaChiGiao" rows="2" class="form-control" autocomplete="street-address"
+                                  placeholder="Số nhà, tên đường, phường/xã, quận/huyện, tỉnh/thành phố"></textarea>
+                        <span asp-validation-for="DiaChiGiao" class="text-danger small"></span>
+                    </div>
+                    <div class="col-12">
+                        <label asp-for="GhiChu" class="form-label"></label>
+                        <textarea asp-for="GhiChu" rows="2" class="form-control" placeholder="Ví dụ: giao giờ hành chính"></textarea>
+                    </div>
+                    @if (daDangNhap)
+                    {
+                        <div class="col-12 form-check ms-1">
+                            <input asp-for="LuuThongTin" class="form-check-input" />
+                            <label asp-for="LuuThongTin" class="form-check-label"></label>
+                        </div>
+                    }
+                </div>
+
+                <h2 class="h5 mt-4">Phương thức thanh toán</h2>
+                <div class="phuong-thuc chon">
+                    <span class="cham"></span>
+                    <div><strong>Thanh toán khi nhận hàng (COD)</strong><br /><small class="text-secondary">Kiểm tra hàng rồi mới trả tiền cho shipper.</small></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="tom-tat">
+                <h2 class="h5">Đơn hàng (@Model.GioHang.TongSoLuong sản phẩm)</h2>
+                <ul class="list-unstyled ds-tom-tat">
+                    @foreach (var item in Model.GioHang.Items)
+                    {
+                        <li>
+                            <span class="anh"><img src="@Format.Anh(item.HinhAnh)" alt="" /><b>@item.SoLuong</b></span>
+                            <span class="flex-grow-1">@item.TenSanPham @if (item.KichCo != null) { <small class="text-secondary d-block">Size @item.KichCo</small> }</span>
+                            <strong>@Format.Tien(item.ThanhTien)</strong>
+                        </li>
+                    }
+                </ul>
+                <dl>
+                    <dt>Tạm tính</dt><dd>@Format.Tien(Model.GioHang.TamTinh)</dd>
+                    <dt>Phí giao hàng</dt><dd>@(Model.GioHang.PhiVanChuyen == 0 ? "Miễn phí" : Format.Tien(Model.GioHang.PhiVanChuyen))</dd>
+                    <dt class="tong">Tổng cộng</dt><dd class="tong">@Format.Tien(Model.GioHang.TongTien)</dd>
+                </dl>
+                <button type="submit" class="btn btn-lang w-100 py-2">Đặt hàng</button>
+                <a asp-controller="GioHang" asp-action="Index" class="d-block text-center mt-3">← Quay lại giỏ hàng</a>
+            </div>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

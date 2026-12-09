@@ -1,0 +1,36 @@
+@{
+    ViewData["Title"] = "Chính sách mua hàng";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <div class="khung-bieu-mau">
+            <h1 class="h2">Chính sách mua hàng</h1>
+            <p class="text-secondary">Ngắn gọn, rõ ràng, để bạn yên tâm mua sắm ở Tiệm Đồ Tí Hon.</p>
+
+            <h2 class="h5 mt-4">🚚 Giao hàng</h2>
+            <ul>
+                <li>Miễn phí giao hàng cho đơn từ @Format.Tien(PhiShip.MienPhiTu); đơn nhỏ hơn phí cố định @Format.Tien(PhiShip.MacDinh).</li>
+                <li>Nội thành 1–2 ngày, các tỉnh khác 3–5 ngày làm việc.</li>
+            </ul>
+
+            <h2 class="h5 mt-4">💵 Thanh toán</h2>
+            <ul>
+                <li>Thanh toán khi nhận hàng (COD). Bạn được mở hộp kiểm tra trước khi trả tiền.</li>
+            </ul>
+
+            <h2 class="h5 mt-4">↺ Đổi trả</h2>
+            <ul>
+                <li>Đổi size, đổi màu trong 30 ngày kể từ ngày nhận hàng, sản phẩm còn tem mác và chưa qua sử dụng.</li>
+                <li>Lỗi do nhà sản xuất: tiệm chịu toàn bộ phí vận chuyển đổi hàng.</li>
+            </ul>
+
+            <h2 class="h5 mt-4">❌ Hủy đơn</h2>
+            <ul>
+                <li>Bạn tự hủy được đơn trong mục <a asp-controller="DonHang" asp-action="Index">Đơn hàng của tôi</a> khi đơn còn ở trạng thái “Chờ xác nhận”.</li>
+            </ul>
+
+            <a asp-action="CuaHang" class="btn btn-lang mt-3">Tiếp tục mua sắm</a>
+        </div>
+    </div>
+</div>

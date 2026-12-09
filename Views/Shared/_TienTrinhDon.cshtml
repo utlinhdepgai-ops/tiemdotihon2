@@ -1,0 +1,22 @@
+@model DonHang
+@{
+    var buoc = Model.TrangThai switch
+    {
+        TrangThaiDonHang.ChoXacNhan => 1,
+        TrangThaiDonHang.DangGiao => 2,
+        TrangThaiDonHang.DaGiao => 3,
+        _ => 0
+    };
+}
+@if (Model.TrangThai == TrangThaiDonHang.DaHuy)
+{
+    <div class="alert alert-light border mb-3">Đơn hàng này đã bị hủy.</div>
+}
+else
+{
+    <ol class="tien-trinh mb-3">
+        <li class="@(buoc >= 1 ? "xong" : "")"><span>1</span>Đã đặt hàng</li>
+        <li class="@(buoc >= 2 ? "xong" : "")"><span>2</span>Đang giao</li>
+        <li class="@(buoc >= 3 ? "xong" : "")"><span>3</span>Đã nhận hàng</li>
+    </ol>
+}

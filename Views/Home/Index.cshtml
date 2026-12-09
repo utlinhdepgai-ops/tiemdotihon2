@@ -1,0 +1,94 @@
+﻿@model TrangChuViewModel
+@{
+    ViewData["Title"] = "Thời trang làng nấm xanh";
+}
+
+@* ---------- Băng chuyền biểu ngữ ---------- *@
+<div id="bangChuyen" class="carousel slide bieu-ngu-chuyen mb-4" data-bs-ride="carousel" data-bs-interval="6000">
+    <div class="carousel-indicators">
+        <button type="button" data-bs-target="#bangChuyen" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Biểu ngữ 1"></button>
+        <button type="button" data-bs-target="#bangChuyen" data-bs-slide-to="1" aria-label="Biểu ngữ 2"></button>
+        <button type="button" data-bs-target="#bangChuyen" data-bs-slide-to="2" aria-label="Biểu ngữ 3"></button>
+    </div>
+    <div class="carousel-inner">
+        <div class="carousel-item active">
+            <div class="bieu-ngu">
+                <div class="row align-items-end">
+                    <div class="col-lg-6 noi-dung">
+                        <span class="nhan-nho">Chào mừng tới Làng Xì Trum xanh mát</span>
+                        <h1>Bộ sưu tập Hè Xanh</h1>
+                        <p>Đầm bèo, áo corset và set đồ xanh loang nhẹ nhàng. Màu xanh của bầu trời cho những ngày nắng.</p>
+                        <a asp-action="CuaHang" class="btn btn-trang mt-2">Mua ngay</a>
+                    </div>
+                    <div class="col-lg-6 d-none d-lg-block">
+                        <img class="lang-nam" src="~/images/lang-nam.svg" alt="Ngôi làng nhà nấm xanh" />
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <div class="bieu-ngu bieu-ngu-sale">
+                <div class="row align-items-center">
+                    <div class="col-lg-7 noi-dung">
+                        <span class="nhan-nho">Ưu đãi trong làng</span>
+                        <h1>Giảm đến 25% hàng trăm món đồ</h1>
+                        <p>Đầm, cardigan, set đồ… đang giảm giá. Số lượng có hạn, nhanh tay kẻo hết!</p>
+                        <a asp-action="CuaHang" asp-route-giamGia="true" class="btn btn-trang mt-2">Xem đồ giảm giá</a>
+                    </div>
+                    <div class="col-lg-5 d-none d-lg-flex justify-content-center pb-4">
+                        <div class="vong-sale"><span>-25%</span><small>SALE</small></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <div class="bieu-ngu bieu-ngu-ship">
+                <div class="row align-items-center">
+                    <div class="col-lg-7 noi-dung">
+                        <span class="nhan-nho">Giao tận nhà nấm</span>
+                        <h1>Freeship đơn từ @Format.Tien(PhiShip.MienPhiTu)</h1>
+                        <p>Thanh toán khi nhận hàng, được kiểm tra trước khi trả tiền và đổi trả trong 30 ngày.</p>
+                        <a asp-action="ChinhSach" class="btn btn-trang mt-2">Xem chính sách</a>
+                    </div>
+                    <div class="col-lg-5 d-none d-lg-flex justify-content-center pb-4">
+                        <img src="~/images/products/set-hai-day-quan-xanh.webp" alt="" style="max-height:220px;border-radius:24px" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#bangChuyen" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span><span class="visually-hidden">Trước</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#bangChuyen" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span><span class="visually-hidden">Sau</span>
+    </button>
+</div>
+
+@* ---------- Cam kết ---------- *@
+<section class="cam-ket mb-5">
+    <div><strong>🚚 Freeship</strong><span>Đơn từ @Format.Tien(PhiShip.MienPhiTu)</span></div>
+    <div><strong>↺ Đổi trả 30 ngày</strong><span>Đổi size, đổi màu dễ dàng</span></div>
+    <div><strong>💵 COD</strong><span>Kiểm tra hàng rồi mới trả tiền</span></div>
+    <div><strong>🍄 Hàng thật</strong><span>Chất liệu ghi rõ từng món</span></div>
+</section>
+
+@* ---------- Danh mục ---------- *@
+<section class="mb-5">
+    <div class="tieu-de-khu"><h2>Danh mục</h2></div>
+    <div class="luoi-danh-muc">
+        @foreach (var dm in Model.DanhMucs)
+        {
+            <a asp-action="CuaHang" asp-route-danhMuc="@dm.MaDanhMuc" class="o-danh-muc">
+                <span class="anh"><img src="@Format.Anh(Model.AnhDanhMuc.GetValueOrDefault(dm.MaDanhMuc))" alt="" /></span>
+                <strong>@dm.TenDanhMuc</strong>
+                <small>@dm.MoTa</small>
+            </a>
+        }
+    </div>
+</section>
+
+@await Html.PartialAsync("_KhuSanPham", ("Hàng mới về", "Vừa cập bến làng nấm", Model.HangMoi, Url.Action("CuaHang", "Home")))
+@await Html.PartialAsync("_KhuSanPham", ("Bán chạy nhất", "Cư dân trong làng mua nhiều nhất", Model.BanChay, Url.Action("CuaHang", "Home", new { sapXep = "ban-chay" })))
+@await Html.PartialAsync("_KhuSanPham", ("Đang giảm giá", "Giá tốt, số lượng có hạn", Model.GiamGia, Url.Action("CuaHang", "Home", new { giamGia = true })))
+@await Html.PartialAsync("_KhuSanPham", ("Gợi ý cho bạn", "Những món tiệm tâm đắc", Model.NoiBat, Url.Action("CuaHang", "Home")))

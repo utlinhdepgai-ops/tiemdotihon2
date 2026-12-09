@@ -1,0 +1,28 @@
+@model SanPham
+@{
+    ViewData["Title"] = "Xóa sản phẩm";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-9 col-lg-6">
+        <div class="khung-bieu-mau" style="border-top-color:#e9584f">
+            <h1 class="h2">Xóa sản phẩm này?</h1>
+            <p class="text-secondary">Sản phẩm sẽ bị xóa vĩnh viễn khỏi cơ sở dữ liệu và không thể khôi phục. Các đơn hàng cũ vẫn giữ tên và giá của sản phẩm.</p>
+
+            <div class="d-flex gap-3 align-items-center my-4">
+                <img src="@Format.Anh(Model.HinhAnh)" alt="" class="anh-xem-truoc" />
+                <div>
+                    <div class="fw-bold fs-5">#@Model.MaSanPham – @Model.TenSanPham</div>
+                    <div>@Model.DanhMuc?.TenDanhMuc</div>
+                    <div class="gia">@Format.Tien(Model.GiaBan)</div>
+                    <div>Tồn kho: @Model.SoLuongTon</div>
+                </div>
+            </div>
+
+            <form asp-action="Delete" asp-route-id="@Model.MaSanPham" method="post" class="d-flex gap-2">
+                <button type="submit" class="btn btn-danger">Xác nhận xóa</button>
+                <a asp-action="Index" class="btn btn-vien">Hủy</a>
+            </form>
+        </div>
+    </div>
+</div>

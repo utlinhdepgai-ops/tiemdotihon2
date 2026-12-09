@@ -1,0 +1,43 @@
+@model List<DonHang>
+@{
+    ViewData["Title"] = "Đơn hàng của tôi";
+}
+
+<h1 class="mb-4">Đơn hàng của tôi</h1>
+
+@if (Model.Count == 0)
+{
+    <div class="trong-rong">
+        <img src="~/images/logo-nam.svg" alt="" width="72" height="72" class="mb-3" />
+        <p class="fs-5 mb-3">Bạn chưa có đơn hàng nào.</p>
+        <a asp-controller="Home" asp-action="CuaHang" class="btn btn-lang">Mua sắm ngay</a>
+    </div>
+}
+else
+{
+    <div class="d-grid gap-3">
+        @foreach (var don in Model)
+        {
+            <a asp-action="ChiTiet" asp-route-id="@don.MaDonHang" class="the-don lien-ket">
+                <div class="dau-don">
+                    <div>
+                        <strong>Đơn #@don.MaDonHang</strong>
+                        <span class="text-secondary ms-2">@don.NgayDat.ToString("HH:mm dd/MM/yyyy")</span>
+                    </div>
+                    <span class="trang-thai @TrangThaiDonHang.Lop(don.TrangThai)">@TrangThaiDonHang.Ten(don.TrangThai)</span>
+                </div>
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    @foreach (var ct in don.ChiTiets.Take(4))
+                    {
+                        <img src="@Format.Anh(ct.HinhAnh)" alt="" class="anh-nho" />
+                    }
+                    @if (don.ChiTiets.Count > 4)
+                    {
+                        <span class="text-secondary">+@(don.ChiTiets.Count - 4)</span>
+                    }
+                    <span class="ms-auto">@don.ChiTiets.Sum(c => c.SoLuong) sản phẩm · <strong class="gia-nho">@Format.Tien(don.TongTien)</strong></span>
+                </div>
+            </a>
+        }
+    </div>
+}

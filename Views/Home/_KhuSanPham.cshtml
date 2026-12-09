@@ -1,0 +1,22 @@
+@model (string TieuDe, string PhuDe, List<SanPham> SanPhams, string? XemThem)
+@if (Model.SanPhams.Count > 0)
+{
+    <section class="mb-5">
+        <div class="tieu-de-khu">
+            <div>
+                <h2>@Model.TieuDe</h2>
+                <p>@Model.PhuDe</p>
+            </div>
+            @if (Model.XemThem != null)
+            {
+                <a href="@Model.XemThem" class="xem-them">Xem tất cả →</a>
+            }
+        </div>
+        <div class="luoi-san-pham">
+            @foreach (var sp in Model.SanPhams)
+            {
+                <partial name="_TheSanPham" model="sp" />
+            }
+        </div>
+    </section>
+}

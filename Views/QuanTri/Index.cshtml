@@ -1,0 +1,67 @@
+@{
+    ViewData["Title"] = "Tổng quan quản trị";
+    var sapHet = ViewBag.SapHetHang as List<SanPham> ?? new();
+    var donMoi = ViewBag.DonMoi as List<DonHang> ?? new();
+}
+
+<h1 class="mb-1">Tổng quan</h1>
+<p class="text-secondary mb-4">Tình hình buôn bán của tiệm hôm nay, @DateTime.Now.ToString("dd/MM/yyyy").</p>
+
+<div class="luoi-chi-so mb-4">
+    <div class="chi-so"><span>Doanh thu tháng này</span><strong>@Format.Tien((decimal)ViewBag.DoanhThuThang)</strong><small>Không tính đơn đã hủy</small></div>
+    <a class="chi-so nhan-manh" asp-controller="QuanLyDonHang" asp-action="Index" asp-route-trangThai="ChoXacNhan"><span>Đơn chờ xác nhận</span><strong>@ViewBag.SoDonCho</strong><small>Bấm để xử lý →</small></a>
+    <a class="chi-so" asp-controller="QuanLyDonHang" asp-action="Index" asp-route-trangThai="DangGiao"><span>Đơn đang giao</span><strong>@ViewBag.SoDonDangGiao</strong><small>Đang trên đường tới khách</small></a>
+    <div class="chi-so"><span>Doanh thu đã giao</span><strong>@Format.Tien((decimal)ViewBag.DoanhThuDaGiao)</strong><small>@ViewBag.SoKhachHang khách hàng · @ViewBag.SoSanPham sản phẩm</small></div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="bang-quan-tri">
+            <div class="tieu-de-bang">
+                <h2 class="h5 mb-0">Đơn hàng mới</h2>
+                <a asp-controller="QuanLyDonHang" asp-action="Index">Xem tất cả →</a>
+            </div>
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <tbody>
+                        @if (donMoi.Count == 0)
+                        {
+                            <tr><td class="text-center text-secondary py-4">Chưa có đơn hàng nào.</td></tr>
+                        }
+                        @foreach (var d in donMoi)
+                        {
+                            <tr>
+                                <td class="ps-4"><a asp-controller="QuanLyDonHang" asp-action="ChiTiet" asp-route-id="@d.MaDonHang" class="fw-bold">#@d.MaDonHang</a></td>
+                                <td>@d.HoTenNhan<div class="small text-secondary">@d.NgayDat.ToString("HH:mm dd/MM")</div></td>
+                                <td class="text-end fw-bold">@Format.Tien(d.TongTien)</td>
+                                <td class="pe-4 text-end"><span class="trang-thai @TrangThaiDonHang.Lop(d.TrangThai)">@TrangThaiDonHang.Ten(d.TrangThai)</span></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="bang-quan-tri">
+            <div class="tieu-de-bang">
+                <h2 class="h5 mb-0">Sắp hết hàng (≤ 10)</h2>
+                <a asp-controller="QuanLySanPham" asp-action="Index">Quản lý kho →</a>
+            </div>
+            <ul class="list-unstyled mb-0 ds-het-hang">
+                @if (sapHet.Count == 0)
+                {
+                    <li class="text-secondary justify-content-center py-4">Kho còn đầy đủ 🎉</li>
+                }
+                @foreach (var sp in sapHet)
+                {
+                    <li>
+                        <img src="@Format.Anh(sp.HinhAnh)" alt="" class="anh-nho" />
+                        <a asp-controller="QuanLySanPham" asp-action="Edit" asp-route-id="@sp.MaSanPham" class="flex-grow-1">@sp.TenSanPham</a>
+                        <span class="ton-kho @(sp.HetHang ? "het" : "")">@(sp.HetHang ? "Hết" : $"Còn {sp.SoLuongTon}")</span>
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+</div>

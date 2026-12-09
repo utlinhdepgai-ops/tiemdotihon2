@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 260">
+  <g fill="#ffffff" opacity=".75"><ellipse cx="80" cy="40" rx="38" ry="14"/><ellipse cx="108" cy="32" rx="26" ry="14"/><ellipse cx="350" cy="58" rx="34" ry="12"/><ellipse cx="374" cy="50" rx="22" ry="12"/></g>
+  <path d="M0 210c60-30 120-34 180-16s130 26 190 4 70-14 90-10v72H0z" fill="#7fd0a6"/>
+  <path d="M0 230c70-18 150-20 230-6s160 10 230-6v42H0z" fill="#5bbd8b"/>
+  <!-- nhà nấm lớn -->
+  <rect x="168" y="120" width="96" height="104" rx="18" fill="#fff" stroke="#0b3d6b" stroke-width="4"/>
+  <rect x="200" y="168" width="32" height="56" rx="16" fill="#2f8fd8" stroke="#0b3d6b" stroke-width="4"/>
+  <circle cx="225" cy="198" r="3" fill="#fff"/>
+  <circle cx="186" cy="150" r="10" fill="#5ec2ff" stroke="#0b3d6b" stroke-width="3"/>
+  <circle cx="246" cy="146" r="9" fill="#5ec2ff" stroke="#0b3d6b" stroke-width="3"/>
+  <path d="M120 128c0-52 44-92 96-92s96 40 96 92c0 7-5 11-12 11H132c-7 0-12-4-12-11z" fill="#e9584f" stroke="#0b3d6b" stroke-width="4"/>
+  <g fill="#fff"><circle cx="164" cy="96" r="12"/><circle cx="214" cy="68" r="10"/><circle cx="262" cy="92" r="13"/><circle cx="222" cy="116" r="7"/><circle cx="286" cy="120" r="6"/></g>
+  <rect x="268" y="40" width="16" height="30" rx="3" fill="#fff" stroke="#0b3d6b" stroke-width="3"/>
+  <g fill="#fff" opacity=".9"><circle cx="282" cy="28" r="6"/><circle cx="292" cy="16" r="8"/></g>
+  <!-- nhà nấm nhỏ trái -->
+  <rect x="48" y="170" width="52" height="56" rx="12" fill="#fff" stroke="#0b3d6b" stroke-width="3.5"/>
+  <rect x="64" y="194" width="20" height="32" rx="10" fill="#5ec2ff" stroke="#0b3d6b" stroke-width="3"/>
+  <path d="M28 176c0-30 24-52 46-52s46 22 46 52c0 4-3 6-7 6H35c-4 0-7-2-7-6z" fill="#2f8fd8" stroke="#0b3d6b" stroke-width="3.5"/>
+  <g fill="#fff"><circle cx="56" cy="152" r="6"/><circle cx="84" cy="140" r="5"/><circle cx="98" cy="162" r="6"/></g>
+  <!-- nhà nấm nhỏ phải -->
+  <rect x="352" y="176" width="48" height="50" rx="12" fill="#fff" stroke="#0b3d6b" stroke-width="3.5"/>
+  <rect x="366" y="198" width="20" height="28" rx="10" fill="#2f8fd8" stroke="#0b3d6b" stroke-width="3"/>
+  <path d="M334 182c0-28 20-48 42-48s42 20 42 48c0 4-3 6-7 6H341c-4 0-7-2-7-6z" fill="#5ec2ff" stroke="#0b3d6b" stroke-width="3.5"/>
+  <g fill="#fff"><circle cx="358" cy="162" r="5"/><circle cx="386" cy="150" r="6"/><circle cx="402" cy="170" r="4"/></g>
+  <!-- hoa nhỏ -->
+  <g><circle cx="140" cy="236" r="5" fill="#fff"/><circle cx="140" cy="236" r="2" fill="#2f8fd8"/><circle cx="310" cy="240" r="5" fill="#fff"/><circle cx="310" cy="240" r="2" fill="#2f8fd8"/><circle cx="430" cy="232" r="4" fill="#fff"/></g>
+</svg>

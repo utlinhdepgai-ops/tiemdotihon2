@@ -1,0 +1,67 @@
+@model List<SanPham>
+@{
+    ViewData["Title"] = "Quản lý sản phẩm";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+        <h1 class="mb-0">Quản lý sản phẩm</h1>
+        <p class="text-secondary mb-0">Theo dõi giá bán, tồn kho và danh mục của @Model.Count sản phẩm.</p>
+    </div>
+    <a asp-action="Create" class="btn btn-lang">+ Thêm sản phẩm mới</a>
+</div>
+
+<div class="bang-quan-tri">
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th class="ps-4">Mã</th>
+                    <th>Ảnh</th>
+                    <th>Tên sản phẩm</th>
+                    <th>Danh mục</th>
+                    <th>Size</th>
+                    <th class="text-end">Giá bán</th>
+                    <th class="text-end">Tồn kho</th>
+                    <th class="text-end">Đã bán</th>
+                    <th class="text-end pe-4">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Count == 0)
+                {
+                    <tr><td colspan="9" class="text-center py-5 text-secondary">Chưa có sản phẩm nào. Hãy thêm sản phẩm đầu tiên!</td></tr>
+                }
+                @foreach (var sp in Model)
+                {
+                    <tr>
+                        <td class="ps-4 fw-bold">#@sp.MaSanPham</td>
+                        <td><img src="@Format.Anh(sp.HinhAnh)" alt="" class="anh-nho" /></td>
+                        <td>
+                            <a asp-controller="Home" asp-action="Details" asp-route-id="@sp.MaSanPham" class="fw-bold text-decoration-none">@sp.TenSanPham</a>
+                            @if (sp.NoiBat) { <span class="nhan-vai-tro">Nổi bật</span> }
+                            <div class="small text-secondary">@sp.MauSac</div>
+                        </td>
+                        <td><span class="nhan-danh-muc mb-0">@sp.DanhMuc?.TenDanhMuc</span></td>
+                        <td class="small">@sp.KichCo</td>
+                        <td class="text-end text-nowrap">
+                            <strong>@Format.Tien(sp.GiaBan)</strong>
+                            @if (sp.DangGiamGia)
+                            {
+                                <div class="small"><span class="gia-goc">@Format.Tien(sp.GiaGoc!.Value)</span> <span class="text-danger fw-bold">-@sp.PhanTramGiam%</span></div>
+                            }
+                        </td>
+                        <td class="text-end">
+                            <span class="ton-kho @(sp.SoLuongTon > 10 ? "con" : "het")">@sp.SoLuongTon</span>
+                        </td>
+                        <td class="text-end">@sp.DaBan</td>
+                        <td class="text-end pe-4 text-nowrap">
+                            <a asp-action="Edit" asp-route-id="@sp.MaSanPham" class="btn btn-vien btn-sm">Sửa</a>
+                            <a asp-action="Delete" asp-route-id="@sp.MaSanPham" class="btn btn-outline-danger btn-sm">Xóa</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

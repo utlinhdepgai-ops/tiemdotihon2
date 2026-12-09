@@ -1,0 +1,26 @@
+@model SanPham
+@{
+    ViewData["Title"] = "Thêm sản phẩm";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-9 col-xl-8">
+        <div class="khung-bieu-mau">
+            <h1 class="h2 mb-1">Thêm sản phẩm mới</h1>
+            <p class="text-secondary mb-4">Điền thông tin món đồ mới cho tiệm.</p>
+
+            <form asp-action="Create" method="post" enctype="multipart/form-data">
+                <partial name="_FormSanPham" model="Model" />
+                <div class="d-flex gap-2 mt-4">
+                    <button type="submit" class="btn btn-lang">Lưu sản phẩm</button>
+                    <a asp-action="Index" class="btn btn-vien">Hủy</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/xem-truoc-anh.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,21 @@
+@model List<DanhMuc>
+@{
+    var dangChon = Context.Request.Query["danhMuc"].ToString();
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var laGiamGia = Context.Request.Query["giamGia"] == "true";
+}
+<nav class="menu-danh-muc" aria-label="Danh mục sản phẩm">
+    <div class="container">
+        <ul>
+            <li><a asp-controller="Home" asp-action="Index" class="@(controller == "Home" && action == "Index" ? "active" : "")">Trang chủ</a></li>
+            <li><a asp-controller="Home" asp-action="CuaHang" class="@(action == "CuaHang" && dangChon == "" && !laGiamGia ? "active" : "")">Tất cả</a></li>
+            @foreach (var dm in Model)
+            {
+                <li><a asp-controller="Home" asp-action="CuaHang" asp-route-danhMuc="@dm.MaDanhMuc"
+                       class="@(dangChon == dm.MaDanhMuc.ToString() ? "active" : "")">@dm.TenDanhMuc</a></li>
+            }
+            <li><a asp-controller="Home" asp-action="CuaHang" asp-route-giamGia="true" class="menu-sale @(laGiamGia ? "active" : "")">Giảm giá</a></li>
+        </ul>
+    </div>
+</nav>

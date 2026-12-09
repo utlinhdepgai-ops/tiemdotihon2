@@ -1,0 +1,27 @@
+@model DonHang
+@{
+    ViewData["Title"] = "Đặt hàng thành công";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="khung-bieu-mau text-center">
+            <img src="~/images/logo-nam.svg" alt="" width="72" height="72" />
+            <h1 class="h2 mt-3">Cảm ơn bạn đã ghé tiệm!</h1>
+            <p class="fs-5">Đơn hàng <strong>#@Model.MaDonHang</strong> đã được ghi nhận và đang chờ xác nhận.</p>
+            <p class="text-secondary">Tiệm sẽ gọi tới số <strong>@Model.SoDienThoai</strong> để xác nhận trước khi giao.</p>
+        </div>
+
+        <div class="mt-4">
+            <partial name="_ChiTietDon" model="Model" />
+        </div>
+
+        <div class="d-flex gap-2 justify-content-center mt-4">
+            <a asp-controller="Home" asp-action="CuaHang" class="btn btn-lang">Tiếp tục mua sắm</a>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a asp-controller="DonHang" asp-action="Index" class="btn btn-vien">Xem đơn hàng của tôi</a>
+            }
+        </div>
+    </div>
+</div>

@@ -1,0 +1,39 @@
+@model SanPham
+@* Thẻ sản phẩm dùng chung cho trang chủ, cửa hàng, sản phẩm liên quan *@
+<article class="the-san-pham @(Model.HetHang ? "het-hang" : "")">
+    <a asp-controller="Home" asp-action="Details" asp-route-id="@Model.MaSanPham" class="khung-anh">
+        <img src="@Format.Anh(Model.HinhAnh)" alt="@Model.TenSanPham" loading="lazy" />
+        @if (Model.DangGiamGia)
+        {
+            <span class="nhan-giam">-@Model.PhanTramGiam%</span>
+        }
+        @if (Model.HetHang)
+        {
+            <span class="nhan-het">Hết hàng</span>
+        }
+        else if (Model.NoiBat)
+        {
+            <span class="nhan-hot">Nổi bật</span>
+        }
+    </a>
+    <div class="than-the">
+        <div class="dong-phu">
+            <span>@Model.DanhMuc?.TenDanhMuc</span>
+            @if (!string.IsNullOrEmpty(Model.MauSac))
+            {
+                <span>@Model.MauSac</span>
+            }
+        </div>
+        <h3 class="ten">
+            <a asp-controller="Home" asp-action="Details" asp-route-id="@Model.MaSanPham">@Model.TenSanPham</a>
+        </h3>
+        <div class="dong-gia">
+            <span class="gia">@Format.Tien(Model.GiaBan)</span>
+            @if (Model.DangGiamGia)
+            {
+                <span class="gia-goc">@Format.Tien(Model.GiaGoc!.Value)</span>
+            }
+        </div>
+        <div class="da-ban">Đã bán @Model.DaBan</div>
+    </div>
+</article>

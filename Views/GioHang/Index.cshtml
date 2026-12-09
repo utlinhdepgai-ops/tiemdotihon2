@@ -1,0 +1,78 @@
+@model GioHangViewModel
+@{
+    ViewData["Title"] = "Giỏ hàng";
+    var conThieu = PhiShip.MienPhiTu - Model.TamTinh;
+}
+
+<h1 class="mb-4">Giỏ hàng <span class="text-secondary fs-5">(@Model.TongSoLuong sản phẩm)</span></h1>
+
+@if (Model.Items.Count == 0)
+{
+    <div class="trong-rong">
+        <img src="~/images/logo-nam.svg" alt="" width="72" height="72" class="mb-3" />
+        <p class="fs-5 mb-3">Giỏ hàng của bạn đang trống.</p>
+        <a asp-controller="Home" asp-action="CuaHang" class="btn btn-lang">Bắt đầu mua sắm</a>
+    </div>
+}
+else
+{
+    <div class="row g-4">
+        <div class="col-lg-8">
+            @if (conThieu > 0)
+            {
+                <div class="thanh-freeship mb-3">
+                    Mua thêm <strong>@Format.Tien(conThieu)</strong> để được miễn phí giao hàng
+                    <div class="tien-do"><span style="width:@((int)(Model.TamTinh * 100 / PhiShip.MienPhiTu))%"></span></div>
+                </div>
+            }
+            else
+            {
+                <div class="thanh-freeship xong mb-3">🎉 Đơn hàng của bạn được <strong>miễn phí giao hàng</strong>!</div>
+            }
+
+            <div class="danh-sach-gio">
+                @foreach (var item in Model.Items)
+                {
+                    <div class="dong-gio">
+                        <a asp-controller="Home" asp-action="Details" asp-route-id="@item.MaSanPham" class="anh">
+                            <img src="@Format.Anh(item.HinhAnh)" alt="" />
+                        </a>
+                        <div class="thong-tin">
+                            <a asp-controller="Home" asp-action="Details" asp-route-id="@item.MaSanPham" class="ten">@item.TenSanPham</a>
+                            @if (item.KichCo != null)
+                            {
+                                <div class="text-secondary small">Size: <strong>@item.KichCo</strong></div>
+                            }
+                            <div class="gia-nho">@Format.Tien(item.DonGia)</div>
+                        </div>
+                        <form asp-action="CapNhat" method="post" class="o-so-luong nho">
+                            <input type="hidden" name="khoa" value="@item.Khoa" />
+                            <button type="submit" name="soLuong" value="@(item.SoLuong - 1)" aria-label="Giảm">−</button>
+                            <input type="number" name="soLuongNhap" value="@item.SoLuong" min="1" max="20" aria-label="Số lượng" onchange="this.form.requestSubmit()" />
+                            <button type="submit" name="soLuong" value="@(item.SoLuong + 1)" aria-label="Tăng">+</button>
+                        </form>
+                        <div class="thanh-tien">@Format.Tien(item.ThanhTien)</div>
+                        <form asp-action="Xoa" method="post">
+                            <input type="hidden" name="khoa" value="@item.Khoa" />
+                            <button type="submit" class="nut-xoa" aria-label="Xóa @item.TenSanPham">✕</button>
+                        </form>
+                    </div>
+                }
+            </div>
+            <a asp-controller="Home" asp-action="CuaHang" class="btn btn-vien mt-3">← Tiếp tục mua sắm</a>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="tom-tat">
+                <h2 class="h5">Tóm tắt đơn hàng</h2>
+                <dl>
+                    <dt>Tạm tính</dt><dd>@Format.Tien(Model.TamTinh)</dd>
+                    <dt>Phí giao hàng</dt><dd>@(Model.PhiVanChuyen == 0 ? "Miễn phí" : Format.Tien(Model.PhiVanChuyen))</dd>
+                    <dt class="tong">Tổng cộng</dt><dd class="tong">@Format.Tien(Model.TongTien)</dd>
+                </dl>
+                <a asp-controller="DatHang" asp-action="Index" class="btn btn-lang w-100 py-2">Tiến hành đặt hàng</a>
+                <p class="small text-secondary mt-3 mb-0">Thanh toán khi nhận hàng (COD). Được kiểm tra hàng trước khi trả tiền.</p>
+            </div>
+        </div>
+    </div>
+}
